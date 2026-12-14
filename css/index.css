@@ -1,0 +1,181 @@
+/* ===== PERSONALIZACIÓN: colores, tipografías y tamaños ===== */
+:root {
+  --rose-pastel: #F8C8DC;
+  --rose-dust:   #DFA5B8;
+  --rose-deep:   #C76D91;
+  --warm-white:  #FFF8FA;
+  --wine:        #572D40;
+
+  --glass-bg:        rgba(255, 255, 255, .12);
+  --glass-bg-hover:  rgba(255, 248, 250, .22);
+  --glass-border:    rgba(255, 255, 255, .28);
+
+  --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body:  "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --title-size: clamp(3.4rem, 10.5vw, 8.5rem);
+  --radius: 22px;
+  --gap: 1.1rem;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--wine), var(--rose-deep));
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== FONDO DE VIDEO ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--wine), var(--rose-deep));
+}
+.bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bg__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wine) 45%, transparent),
+    color-mix(in srgb, var(--wine) 80%, transparent)
+  );
+}
+
+/* ===== PORTADA ===== */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.2rem, 7vh, 4rem);
+  padding: clamp(2rem, 6vh, 4rem) 1.5rem 1rem;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--title-size);
+  line-height: .98;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 40px color-mix(in srgb, var(--wine) 60%, transparent);
+  animation: rise 1.3s var(--ease) .2s backwards;
+}
+
+.subtitle {
+  margin: 1.1rem auto 0;
+  max-width: 34ch;
+  font-family: var(--font-title);
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+  color: var(--rose-pastel);
+  animation: rise 1.3s var(--ease) .5s backwards;
+}
+
+/* ===== ENLACES (tarjetas) ===== */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--gap);
+  width: min(100%, 980px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 1.5rem 1.4rem;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform .45s var(--ease), background-color .45s var(--ease), border-color .45s var(--ease);
+  animation: rise .9s var(--ease) calc(.9s + var(--i, 0) * .14s) backwards;
+}
+.card__name {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.card__desc {
+  font-size: .92rem;
+  color: color-mix(in srgb, var(--warm-white) 80%, transparent);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--rose-pastel);
+  outline-offset: 3px;
+}
+.card:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background-color: var(--glass-bg-hover);
+    border-color: var(--rose-pastel);
+  }
+}
+
+/* ===== PIE ===== */
+.footer {
+  padding: 1.5rem 1.5rem calc(1.8rem + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  animation: fade 1.4s ease 1.6s backwards;
+}
+.footer__text {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--rose-pastel);
+}
+.footer__sign {
+  margin-top: .3rem;
+  font-size: .85rem;
+  letter-spacing: .06em;
+  color: var(--rose-dust);
+}
+
+/* ===== ANIMACIONES (solo transform y opacity) ===== */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .menu { grid-template-columns: 1fr; }
+  .card { min-height: 78px; padding: 1.2rem 1.3rem; }
+  .card__name { font-size: 1.5rem; }
+}
+
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

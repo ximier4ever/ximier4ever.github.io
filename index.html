@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ximier4ever</title>
+  <meta name="Ximier4ever" content="Ximier4ever">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- FONDO: cambia el video en <source src> y la imagen de respaldo en poster -->
+  <div class="bg" aria-hidden="true">
+    <video id="bg-video" autoplay muted loop playsinline preload="metadata"
+        poster="">
+      <source src="assets/video/compressxim1.mp4" type="video/mp4">
+    </video>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <main class="hero">
+
+    <!-- TÍTULO Y SUBTÍTULO -->
+    <header class="hero__head">
+      <h1 class="title">Ximier4ever</h1>
+      <p class="subtitle">Cada página guarda un pedacito de nuestra historia y recuerdos.</p>
+    </header>
+
+    <!-- ENLACES: copia, pega o borra un bloque <a> para añadir o quitar destinos.
+        Cambia href (destino), card__name (nombre) y card__desc (descripción). -->
+    <nav class="menu" aria-label="Menú principal">
+      <a class="card" href="universo.html">
+        <span class="card__name">Nuestro Universo</span>
+        <span class="card__desc">Una galaxia de amor con nuesta música</span>
+      </a>
+      <a class="card" href="futuro.html">
+        <span class="card__name">Más adelante..</span>
+        <span class="card__desc">..........</span>
+      </a>
+      <a class="card" href="futuro.html">
+        <span class="card__name">Más adelante..</span>
+        <span class="card__desc">..........</span>
+      </a>
+      <a class="card" href="futuro.html">
+        <span class="card__name">Más adelante..</span>
+        <span class="card__desc">..........</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- MENSAJE O FIRMA INFERIOR -->
+  <footer class="footer">
+    <p class="footer__text">Siempre te amaré mi chiquita; la vida me enseñó que siempre vas primero</p>
+    <p class="footer__sign">Con todo mi cariño y amor para tí mi vida.</p>
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
