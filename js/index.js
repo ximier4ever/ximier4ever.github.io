@@ -4,7 +4,7 @@
   // ===== CONFIGURACIÓN =====
   // true  = reproducir el video también en móviles
   // false = en móviles se muestra solo la imagen de respaldo (ahorra datos y batería)
-  const VIDEO_EN_MOVIL = false;
+  const VIDEO_EN_MOVIL = true;
 
   // Índice de cada enlace para la entrada escalonada (stagger).
   // Así puedes añadir o quitar tarjetas en el HTML sin tocar nada más.
@@ -28,10 +28,19 @@
     return;
   }
 
-  const reproducir = () => {
+ const reproducir = () => {
     const promesa = video.play();
-    if (promesa && promesa.catch) promesa.catch(() => {});
+    if (promesa && promesa.catch) {
+      // Si el móvil bloquea el autoplay (p. ej. modo de bajo consumo en iPhone),
+      // el video arranca con el primer toque en la pantalla.
+      promesa.catch(() => {
+        document.addEventListener("touchstart", reproducir, { once: true, passive: true });
+      });
+    }
   };
+
+  video.muted = true; // algunos móviles lo exigen como propiedad, no solo como atributo
+  reproducir();
 
   // Pausa el video cuando la pestaña no está visible.
   document.addEventListener("visibilitychange", () => {
