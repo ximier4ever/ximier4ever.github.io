@@ -28,7 +28,7 @@
     return;
   }
 
- const reproducir = () => {
+  const reproducir = () => {
     const promesa = video.play();
     if (promesa && promesa.catch) {
       // Si el móvil bloquea el autoplay (p. ej. modo de bajo consumo en iPhone),
